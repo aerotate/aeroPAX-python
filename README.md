@@ -16,19 +16,19 @@ To set up the driver for the CAN adapter, the **can-utils** library is needed. F
    ```bash
     sudo ip link set can0 up type can bitrate 1000000
     ```
-3. **Verify the conncetion** : 
+3. **Verify the connection** : 
  `ifconfig -a` 
 
 4. **View USB2CAN Module Information** :
     ```bash
-    sudo demsg
+    sudo dmesg
     ```
 
 
 ## Features can_node.py
 
 - Initializes a CAN node to communicate with DroneCAN devices.
-- Assigns a DronaCan `Node_ID` to the node.
+- Assigns a DroneCAN `Node_ID` to the node.
 - Listens for BatteryInfo messages and retrieves key battery parameters such as voltage, current, temperature, and state of charge.
 - Interprets status flags to provide detailed battery condition information.
 - Outputs battery data to the console for monitoring and debugging.
@@ -49,3 +49,15 @@ python3 can_node.py
   
   ```bash
   pip install dronecan
+
+## Hardware and documents
+
+- aeroPAX6 16 Ah smart battery (6S, integrated BMS, DroneCAN): https://aerotate.com/products/aeropax6-16ah
+- Datasheets and manuals: https://aerotate.com/pages/datasheets-and-manuals
+- DroneCAN / I2C cables and distribution board for Pixhawk, ArduPilot and PX4: https://aerotate.com/collections/cables
+- Related repositories: [aeroPAX6-FW](https://github.com/aerotate/aeroPAX6-FW) (firmware),
+  [aeroPAX-ROS](https://github.com/aerotate/aeroPAX-ROS) (ROS 2 node),
+  [aeroPAX-python](https://github.com/aerotate/aeroPAX-python) (Python listener),
+  [aeroPAX-3D](https://github.com/aerotate/aeroPAX-3D) (STEP models)
+
+Aerotate GmbH, Landstuhl, Germany. https://aerotate.com, info@aerotate.de
